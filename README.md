@@ -1,5 +1,9 @@
 # [Preliminary Work] Verified SF-ChipmunkRing: Three-Generation Cryptanalysis & Blinded Mask-First Repair of ChipmunkRing (`arXiv:2510.09617v1` & Cellframe `dap-sdk` `CRIN/v2` / `MRNG/v1`)
 
+> [!WARNING]
+> **Status: unreviewed preliminary analysis.** This work has not been peer reviewed, and the original authors have not yet been contacted. The findings, attack models, and benchmark figures may contain errors or overstatements; the C11 baselines are mostly our own reimplementation of the original scheme, and the Lean proofs cover simplified algebraic models, not the full protocol. Corrections from the original authors and the community are welcome via GitHub issues.
+
+
 > [!NOTE]
 > **Preliminary Work, Disclaimer & Original Authors' Rights Notice**
 > This repository contains **preliminary academic research (`Preliminary Working Draft`, not yet peer-reviewed)** provided strictly **"AS IS"** without warranty of any kind, express or implied, for non-commercial academic verification and educational reference only. All intellectual property, credit, trademarks, and rights in the analyzed external paper (*ChipmunkRing: A Practical Post-Quantum Ring Signature Scheme for Blockchain Applications*, Dmitrii A. Gerasimov, `arXiv:2510.09617v1`) and software implementation (`demlabs-cellframe/dap-sdk`, branch `feature/chipmunk-ring`, commit `61c964e4`) belong exclusively to their respective original authors. This repository provides an independent algebraic audit, a preliminary repaired construction (`SF-ChipmunkRing`), reproducible C11 benchmarks, and machine-checked Lean 4.31.0 formalization proofs.
