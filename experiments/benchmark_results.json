@@ -1,38 +1,46 @@
 {
-  "machine": "AMD Ryzen Threadripper 7960X (24C/48T, Windows 11 x64)",
-  "cpu": "AMD Ryzen Threadripper 7960X 24C/48T",
+  "harness_scope": "Local dependency-free C11 reimplementation and simulation (not direct execution of dap-sdk binaries)",
+  "cpu": "AMD Ryzen Threadripper 7960X 24C/48T (single-thread C11 benchmark)",
   "compiler": "Clang 22.0 (-O3 -std=c11, x86_64-pc-windows-msvc)",
   "trials": 1000,
-  "ring_params": { "n": 512, "q": 3168257, "k_pk": 6, "ext_deg": 6, "w_c": 19, "beta_w": 1 },
-  "spec_v1": {
-    "pk_direct_recovery_0sig": 1000,
-    "two_sig_recovery_first_pair": 1000,
-    "three_sig_recovery_total": 1000,
-    "acorn_public_witness_accept": 1000,
-    "single_sig_exact_signer_id": 1000,
-    "lwe_patched_single_sig_id": 65,
+  "ring_params": { "n": 512, "q": 3168257, "k_pk": 6, "ext_deg": 6, "sf_w_c": 19, "sf_beta_w": 1, "mring_w_c": 37, "mring_beta_w": 13 },
+  "spec_v1_gamma6": {
+    "honest_verify_ok": 1000,
+    "pk_direct_recovery_0sig_gamma6": 0,
+    "two_sig_recovery_with_crd3_counter": 0,
+    "two_sig_recovery_if_leaf_reused_first_pair": 1000,
+    "three_sig_recovery_if_leaf_reused": 1000,
+    "acorn_alg4_public_only_accept": 1000,
+    "full_alg3_zero_sk_forgery_accept": 0,
+    "single_sig_hots_signer_id": 1000,
     "secret_free_tag_cross_msg_linked": 0,
-    "threshold_coord_key_reconstruct": 1000,
-    "two_sig_solve_ms": 0.081373
+    "alg5_coordinator_shamir_reconstruct": 1000,
+    "two_sig_solve_gamma6_ms": 0.275727
   },
-  "crin_v2": {
+  "crin_v2_d128_q3168257_model": {
     "honest_verify_ok": 1000,
     "header_bound_override_accept_without_sk": 1000,
     "patched_bound_reject_override": 1000,
     "unbound_key_image_unlinkable_accept": 1000
   },
-  "mring_v1": {
+  "mring_v1_full_reimpl": {
+    "honest_verify_n16_t1": 1000,
+    "honest_verify_n64_t32": 1000,
     "single_ypk_deanonymized": 1000,
     "fold_seed_subset_recovered_n16_t8": 1000,
     "fold_seed_subset_recovered_n64_t32": 1000,
-    "cross_ring_tag_unlinked": 1000,
-    "corrupted_cb_accepted": 1000,
-    "linear_extract_n64_ms": 0.058936,
-    "sign_n16_ms": 6.486614,
-    "verify_n16_ms": 1.084372,
+    "same_ring_tag_linked": 1000,
+    "anon_wrapper_cross_ring_linked": 0,
+    "posthoc_corrupted_cb_accepted": 0,
+    "prover_arbitrary_cb_accepted": 1000,
+    "seed_extract_n64_ms": 1.441426,
+    "sign_n16_ms": 29.367883,
+    "verify_n16_ms": 12.340046,
+    "sign_n64_ms": 68.259199,
+    "verify_n64_ms": 21.120790,
     "wire_bytes_N_8_16_32_64_128_256": [101116, 118012, 134908, 151804, 168700, 185596]
   },
-  "sf_chipmunkring": {
+  "sf_chipmunkring_1row_profile": {
     "honest_verify_n16_t1": 1000,
     "honest_verify_n64_t32": 1000,
     "ypk_match_rate_n16": 0,
@@ -41,10 +49,10 @@
     "cross_ring_tag_linked": 1000,
     "corrupted_cb_rejected": 1000,
     "forged_without_sk_accepted": 0,
-    "sign_n16_ms": 11.364449,
-    "verify_n16_ms": 0.858961,
-    "sign_n64_ms": 48.070466,
-    "verify_n64_ms": 1.301464,
+    "sign_n16_ms": 10.465479,
+    "verify_n16_ms": 0.785250,
+    "sign_n64_ms": 44.504344,
+    "verify_n64_ms": 1.161597,
     "wire_bytes_N_8_16_32_64_128_256": [86300, 86908, 88124, 90556, 95420, 105148]
   }
 }

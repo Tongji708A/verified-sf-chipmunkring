@@ -480,7 +480,7 @@ static void cm_sample_ternary(cm_poly_t *out, const char *dom, const uint8_t *se
     }
 }
 
-static void cm_rel_eval(cm_poly_t *out, const cm_poly_t A[CM_K_PK], const cm_poly_t x[CM_K_PK]) {
+static inline void cm_rel_eval(cm_poly_t *out, const cm_poly_t A[CM_K_PK], const cm_poly_t x[CM_K_PK]) {
     memset(out, 0, sizeof(*out));
     for (int j = 0; j < CM_K_PK; ++j) {
         cm_poly_t prod;
